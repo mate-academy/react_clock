@@ -4,19 +4,20 @@ import { Clock } from './components/Clock/Clock';
 
 function getRandomName(): string {
   const value = Date.now().toString().slice(-4);
+
   return `Clock-${value}`;
 }
 
 type State = {
   hasClock: boolean;
   clockName: string;
-}
+};
 
 export class App extends React.Component<{}, State> {
   state: Readonly<State> = {
     hasClock: true,
     clockName: 'Clock-0',
-  }
+  };
 
   renameTimerId = 0;
 
@@ -27,15 +28,15 @@ export class App extends React.Component<{}, State> {
   handleContextMenu = (event: MouseEvent) => {
     event.preventDefault();
     this.setState({ hasClock: false });
-  }
+  };
 
   componentDidMount() {
     document.addEventListener('click', this.handleClick);
     document.addEventListener('contextmenu', this.handleContextMenu);
 
     this.renameTimerId = window.setInterval(() => {
-    this.setState({ clockName: getRandomName() });
-  }, 3300);
+      this.setState({ clockName: getRandomName() });
+    }, 3300);
   }
 
   componentWillUnmount() {
@@ -56,4 +57,4 @@ export class App extends React.Component<{}, State> {
       </div>
     );
   }
-};
+}
