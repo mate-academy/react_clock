@@ -13,7 +13,8 @@ export class Clock extends React.Component<Props> {
 
   componentDidMount() {
     this.timerId = window.setInterval(() => {
-      const now = new Date;
+      const now = new Date();
+
       // eslint-disable-next-line no-console
       console.log(now.toUTCString().slice(-12, -4));
       this.setState({
@@ -22,7 +23,7 @@ export class Clock extends React.Component<Props> {
     }, 1000);
   }
 
-   componentDidUpdate(prevProps: Props) {
+  componentDidUpdate(prevProps: Props) {
     if (prevProps.name !== this.props.name) {
       // eslint-disable-next-line no-console
       console.warn(`Renamed from ${prevProps.name} to ${this.props.name}`);

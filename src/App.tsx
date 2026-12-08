@@ -8,7 +8,12 @@ function getRandomName(): string {
   return `Clock-${value}`;
 }
 
-export class App extends React.Component {
+type AppState = {
+  hasClock: boolean;
+  clockName: string;
+};
+
+export class App extends React.Component<{}, AppState> {
   state = {
     hasClock: true,
     clockName: 'Clock-0',
@@ -18,13 +23,12 @@ export class App extends React.Component {
 
   handleContextmenu = (e: MouseEvent) => {
     e.preventDefault();
-    this.setState({hasClock: false});
+    this.setState({ hasClock: false });
   };
 
   handleClick = () => {
-    this.setState({hasClock: true});
+    this.setState({ hasClock: true });
   };
-
 
   componentDidMount() {
     document.addEventListener('contextmenu', this.handleContextmenu);
@@ -36,11 +40,18 @@ export class App extends React.Component {
     }, 3300);
   }
 
-
+  componentDidUpdate(prevState: AppState) {
+    if (prevState.clockName !== this.state.clockName) {
+      // eslint-disable-next-line no-console
+      console.warn(
+        `Renamed from ${prevState.clockName} to ${this.state.clockName}`,
+      );
+    }
+  }
 
   componentWillUnmount() {
     document.removeEventListener('contextmenu', this.handleContextmenu);
-document.removeEventListener('click', this.handleClick);
+    document.removeEventListener('click', this.handleClick);
     window.clearInterval(this.timerId);
   }
 
