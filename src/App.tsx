@@ -27,7 +27,9 @@ export class App extends React.Component<{}, AppState> {
   };
 
   handleClick = () => {
+    if (!this.state.hasClock) {
     this.setState({ hasClock: true });
+   }
   };
 
   componentDidMount() {
@@ -40,8 +42,9 @@ export class App extends React.Component<{}, AppState> {
     }, 3300);
   }
 
-  componentDidUpdate(prevState: AppState) {
-    if (prevState.clockName !== this.state.clockName) {
+  componentDidUpdate(_prevProps: {}, prevState: AppState) {
+    if (prevState.clockName !== this.state.clockName
+      && this.state.hasClock) {
       // eslint-disable-next-line no-console
       console.warn(
         `Renamed from ${prevState.clockName} to ${this.state.clockName}`,
