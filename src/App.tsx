@@ -15,6 +15,7 @@ class Clock extends React.Component<ClockProps> {
   state = {
     time: new Date().toUTCString().slice(-12, -4),
   };
+
   timerId = 0;
 
   componentDidMount() {
@@ -61,20 +62,23 @@ export class App extends React.Component {
   };
 
   nameTimerId = 0;
+  handleClick = () => {
+    this.setState({
+      hasClock: true,
+    });
+  };
+
+  handleContextMenu = (event: MouseEvent) => {
+    event.preventDefault();
+
+    this.setState({
+      hasClock: false,
+    });
+  };
 
   componentDidMount() {
-    document.addEventListener("click", () => {
-      this.setState({
-        hasClock: true,
-      });
-    });
-    document.addEventListener("contextmenu", (event: MouseEvent) => {
-      event.preventDefault();
-
-      this.setState({
-        hasClock: false,
-      });
-    });
+    document.addEventListener("click", this.handleClick);
+    document.addEventListener("contextmenu", this.handleContextMenu);
 
     this.nameTimerId = window.setInterval(() => {
       this.setState({
@@ -85,6 +89,9 @@ export class App extends React.Component {
 
   componentWillUnmount() {
     window.clearInterval(this.nameTimerId);
+
+    document.removeEventListener("click", this.handleClick);
+    document.removeEventListener("contextmenu", this.handleContextMenu);
   }
 
   render() {
