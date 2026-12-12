@@ -31,7 +31,7 @@ export class App extends React.Component<{}, State> {
   };
 
   componentDidMount(): void {
-    document.addEventListener('contextmenu', e => this.disableClock(e));
+    document.addEventListener('contextmenu', this.disableClock);
     document.addEventListener('click', this.enableClock);
 
     this.timerId = window.setInterval(() => {
@@ -43,7 +43,7 @@ export class App extends React.Component<{}, State> {
   }
 
   componentWillUnmount(): void {
-    document.removeEventListener('contextmenu', e => this.disableClock(e));
+    document.removeEventListener('contextmenu', this.disableClock);
     document.removeEventListener('click', this.enableClock);
 
     window.clearInterval(this.timerId);
