@@ -21,16 +21,18 @@ export class App extends React.Component<{}, State> {
     hasClock: true,
   };
 
-  setClock = (event: MouseEvent) => {
-    event.preventDefault();
-    this.setState({ hasClock: event.button !== 2 });
+  enableClock = () => {
+    this.setState({ hasClock: true });
+  };
+
+  disableClock = (event: MouseEvent) => {
+    event?.preventDefault();
+    this.setState({ hasClock: false });
   };
 
   componentDidMount(): void {
-    document.addEventListener('contextmenu', e => this.setClock(e));
-    document.addEventListener('click', e => {
-      this.setClock(e);
-    });
+    document.addEventListener('contextmenu', e => this.disableClock(e));
+    document.addEventListener('click', this.enableClock);
 
     this.timerId = window.setInterval(() => {
       this.setState({
@@ -41,10 +43,9 @@ export class App extends React.Component<{}, State> {
   }
 
   componentWillUnmount(): void {
-    document.removeEventListener('contextmenu', e => this.setClock(e));
-    document.removeEventListener('click', e => {
-      this.setClock(e);
-    });
+    document.removeEventListener('contextmenu', e => this.disableClock(e));
+    document.removeEventListener('click', this.enableClock);
+
     window.clearInterval(this.timerId);
   }
 
